@@ -1,0 +1,101 @@
+
+logged_user = ''
+logged = False
+users = {}
+
+def register():
+    global users
+    username = input("Enter username: ")
+    if username in users:
+        print(" User already exists, try another username.")
+        return
+    password = input("Enter password: ")
+    profile = input("Enter profile info: ")
+    users[username] = {"password": password, "profile": profile}
+    print(f" User '{username}' registered successful!")
+
+
+def login():
+    global logged_user, logged
+    if logged:
+        print(f"⚠ Already logged in as {logged_user}")
+        return
+    username = input("Enter username: ")
+    password = input("Enter password: ")
+
+    if username in users and users[username]["password"] == password:
+        logged_user = username
+        logged = True
+        print(f" Welcome {username}, you are now logged in.")
+    else:
+        print(" Invalid username or password.")
+
+
+def show_profile():
+    global logged_user, logged
+    if not logged:
+        print("⚠ Please login first to see profile.")
+        return
+    print(f"\n Profile of {logged_user}:")
+    print(f"   {users[logged_user]['profile']}\n")
+
+
+def update_profile():
+    global logged_user, logged
+    if not logged:
+        print("⚠ Please login first to update profile.")
+        return
+    new_profile = input("Enter new profile info: ")
+    users[logged_user]['profile'] = new_profile
+    print(" Profile updated successfully!")
+
+
+def logout():
+    global logged_user, logged
+    if not logged:
+        print("⚠ No user is logged in.")
+        return
+    print(f" User {logged_user} logged out.")
+    logged_user = ''
+    logged = False
+
+
+def terminate():
+    print(" Exiting the program... Goodbye!")
+    exit()
+
+
+def main():
+    while True:
+        print("\n===== Welcome in LNCT =====")
+        response = input('''
+        Choose option:
+        1. Registration
+        2. Login
+        3. Profile
+        4. Update profile
+        5. Logout
+        6. Main Menu
+        7. Exit
+
+        Select option (1/2/3/4/5/6/7): ''')
+
+        if response == '1':
+            register()
+        elif response == '2':
+            login()
+        elif response == '3':
+            show_profile()
+        elif response == '4':
+            update_profile()
+        elif response == '5':
+            logout()
+        elif response == '6':
+            continue   
+        elif response == '7':
+            terminate()
+        else:
+            print(" Invalid Choice, Please select correct option")
+
+
+main()
